@@ -1,0 +1,9 @@
+.hero {
+  background: linear-gradient(135deg, #111827, #1f2937);
+  padding: 8rem 0 4rem; /* top padding clears the fixed navbar */
+}
+
+.hero-text {
+  max-width: 40rem;
+  margin-bottom: 1.5rem;
+}
