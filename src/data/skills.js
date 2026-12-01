@@ -27,7 +27,20 @@ const skills =
             icon: "collection",
             items: [
                 "Newtonsoft.Json", "HtmlAgilityPack",
-                "Selenium.WebDriver", "UnitsNet"
+                "Selenium.WebDriver", "UnitsNet",
+                "Microsoft.Extensions.DependencyInjection", "Microsoft.Extensions.Logging",
+                "Microsoft.Extensions.Configuration", "Microsoft.Extensions.Options",
+                "Microsoft.Extensions.Hosting", "Microsoft.Extensions.Http",
+            ]
+        },
+        {
+            id: "Frameworks",
+            group: "Frameworks",
+            icon: "layers",
+            items: [
+                ".NET 10", ".NET 11", "ASP.NET Core",
+                "Entity Framework Core", "Blazor",
+                "Windows Forms"
             ]
         },
         {
@@ -37,7 +50,9 @@ const skills =
             items: [
                 "Git", "GitHub",
                 "Visual Studio", "VS Code",
-                "Figma"
+                "Claude Code", "ChatGPT",
+                "Docker", "NuGet",
+                "Postman"
             ]
         },
         {

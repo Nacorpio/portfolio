@@ -8,7 +8,7 @@ function About() {
           <div className="col-lg-8">
             <p>
               I'm a self-taught programmer with a passion for IT that goes back
-              more than 15 years. I'm strongest in C# and C++, and I also enjoy
+              more than 15 years. I'm strongest in C#, and I also enjoy
               the creative side of technology: graphic design, 3D modelling and
               music production.
             </p>
@@ -24,6 +24,12 @@ function About() {
               and I'm motivated to bring my technical and creative
               problem-solving into a professional role. I learn quickly and I'm
               used to working with international teams.
+            </p>
+            <p>
+              I also experiment with AI-assisted development. In several of my
+              projects I design the architecture, break the work into
+              specifications and tickets with AI tooling, coordinate the
+              process, and review every change before it is committed.
             </p>
           </div>
         </div>
