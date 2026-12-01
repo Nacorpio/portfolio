@@ -18,7 +18,7 @@ const skills =
                 "HTML", "CSS",
                 "React", "Next.js",
                 "Bootstrap", "Tailwind CSS",
-                "WinForms"
+                "WinForms", "Blazor"
             ]
         },
         {
