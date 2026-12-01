@@ -3,7 +3,7 @@ function SkillGroupCard({ skill }) {
   return (
     <div className="card h-100 shadow-sm">
       <div className="card-body">
-        <h5 className="card-title d-flex align-items-center gap-2">
+        <h5 className="card-title d-flex align-items-center gap-2 mb-3">
           <i className={`bi bi-${skill.icon}`} aria-hidden="true"></i>
           {skill.group}
         </h5>

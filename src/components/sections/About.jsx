@@ -14,10 +14,10 @@ function About() {
             </p>
             <p>
               In 2015 I released Grand Theft Zombies, a mod for Grand Theft Auto
-              V that has since passed 300,000 downloads. I handled the whole
-              project myself, from concept and code to releases and community
-              feedback. In 2016 I did an internship at Tarsier Studios, which
-              gave me a look at professional game development.
+              V that has since passed 350,000 downloads. As lead developer I
+              worked on everything from the concept and the code to releases
+              and community feedback. In 2016 I did an internship at Tarsier
+              Studios, which gave me a look at professional game development.
             </p>
             <p>
               Right now I'm studying to become a full-stack C# .NET developer,
