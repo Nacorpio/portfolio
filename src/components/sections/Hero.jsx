@@ -1,8 +1,6 @@
+import contacts from "../../data/contacts";
 import ContactBadge from "../ui/ContactBadge";
 import "./Hero.css";
-
-// TODO: replace with your real LinkedIn URL
-const LINKEDIN_URL = "https://www.linkedin.com/in/gustav-jeppsson-08972897/";
 
 function Hero() {
   return (
@@ -25,8 +23,16 @@ function Hero() {
         </div>
 
         <div className="d-flex justify-content-center gap-2">
-          <ContactBadge label="GitHub" icon="github" href="https://github.com/Nacorpio" />
-          <ContactBadge label="LinkedIn" icon="linkedin" href={LINKEDIN_URL} />
+          {contacts
+            .filter((contact) => contact.id !== "email")
+            .map((contact) => (
+              <ContactBadge
+                key={contact.id}
+                label={contact.label}
+                icon={contact.icon}
+                href={contact.href}
+              />
+            ))}
         </div>
       </div>
     </section>
