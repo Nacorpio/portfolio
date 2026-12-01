@@ -1,70 +1,69 @@
-# Getting Started with Create React App
+# Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive single-page personal portfolio built with React and Bootstrap, made as an individual project in the Lexicon Full Stack C# .NET course (Module 2, Frontend).
 
-## Available Scripts
+## Purpose
 
-In the project directory, you can run:
+Show my skills, projects and experience in one place, with a layout that works on phones, tablets and desktops.
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Sticky navbar with a collapsing menu on small screens and smooth scrolling to each section
+- Hero banner with call-to-action buttons and social links
+- Projects section with cards and technology badges
+- Skills grouped by category
+- Vertical timeline of experience and education
+- About and Contact sections with email, GitHub and LinkedIn links
+- Responsive layout using the Bootstrap grid
+- Content kept in data files (`src/data`), so components only render it
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Technologies
 
-### `npm test`
+- React (Create React App)
+- JavaScript (ES modules)
+- Bootstrap 5.3 and Bootstrap Icons
+- Custom CSS for the hero, navbar and timeline
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Project structure
 
-### `npm run build`
+```
+src/
+  components/
+    layout/    Navbar, Footer
+    sections/  Hero, Projects, Skills, Experience, About, Contact
+    ui/        ProjectCard, SkillGroupCard, TimelineEntry, ContactBadge
+  data/        projects.js, skills.js, timeline.js, contacts.js
+  App.js       composes the sections
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## How to run
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Requires Node.js and npm.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+git clone https://github.com/Nacorpio/portfolio.git
+cd portfolio
+npm install
+npm start
+```
 
-### `npm run eject`
+The app opens at http://localhost:3000. To create a production build:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm run build
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## How content is stored
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+There is no backend or database. Projects, skills, timeline entries and contact links live in plain JavaScript arrays in `src/data`. To change the content, edit those files.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Planned improvements
 
-## Learn More
+- Photo in the About section
+- Language switch (English / Swedish)
+- Dark/light mode
+- Deployment (GitHub Pages or similar)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Author
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Gustav Jeppsson, [GitHub](https://github.com/Nacorpio)
