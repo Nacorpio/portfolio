@@ -1,0 +1,178 @@
+/* ===== Theme: slate blue =====
+   One place for the colors. Bootstrap reads its own --bs-* variables,
+   so overriding them here re-colors buttons, badges, backgrounds etc. */
+:root {
+  --slate-950: #0f1626;
+  --slate-900: #172036;
+  --slate-800: #1f2b47;
+  --slate-700: #2c3b5e;
+  --slate-500: #5b72a3;
+  --slate-400: #7d93c0;
+  --slate-300: #a5b5d8;
+  --slate-100: #e8ecf6;
+  --slate-50: #f4f6fb;
+
+  --accent: var(--slate-400);
+
+  /* Bootstrap overrides */
+  --bs-primary: #5b72a3;
+  --bs-primary-rgb: 91, 114, 163;
+  --bs-secondary-rgb: 91, 106, 140;
+  --bs-info-rgb: 165, 181, 216;
+  --bs-dark-rgb: 23, 32, 54;
+  --bs-body-color: #1c2740;
+  --bs-body-color-rgb: 28, 39, 64;
+  --bs-tertiary-bg: #f4f6fb;
+  --bs-tertiary-bg-rgb: 244, 246, 251;
+  --bs-border-color: #d5dcec;
+  --bs-link-color-rgb: 91, 114, 163;
+  --bs-link-hover-color-rgb: 74, 96, 145;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  letter-spacing: -0.01em;
+}
+
+/* Primary buttons in slate blue */
+.btn-primary {
+  --bs-btn-bg: var(--slate-500);
+  --bs-btn-border-color: var(--slate-500);
+  --bs-btn-hover-bg: #4a6091;
+  --bs-btn-hover-border-color: #4a6091;
+  --bs-btn-active-bg: #3f5382;
+  --bs-btn-active-border-color: #3f5382;
+  --bs-btn-focus-shadow-rgb: 125, 147, 192;
+}
+
+.btn-outline-light {
+  --bs-btn-hover-color: var(--slate-900);
+}
+
+/* Section titles get a short accent line underneath */
+main section h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin: 0.75rem auto 0;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* Cards: rounder, soft border, lift on hover */
+.card {
+  --bs-card-border-radius: 1rem;
+  --bs-card-border-color: var(--slate-100);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  /* .shadow-sm reads this variable, so the hover shadow replaces it */
+  --bs-box-shadow-sm: 0 0.75rem 1.5rem rgba(23, 32, 54, 0.15);
+}
+
+.badge {
+  font-weight: 500;
+}
+
+/* Keyboard focus stays clearly visible */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--slate-400);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card,
+  .card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Navbar link colors (Bootstrap reads these variables) */
+.portfolio-navbar {
+  --bs-navbar-color: rgba(255, 255, 255, 0.8);
+  --bs-navbar-hover-color: var(--slate-300);
+  --bs-navbar-active-color: #ffffff;
+}
+
+/* ===== Glass effect =====
+   Frosted panels need something colorful behind them to blur,
+   so the page gets a soft fixed background of slate-blue glows. */
+html {
+  background: #eef1f9;
+}
+
+body {
+  background: transparent;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(125, 147, 192, 0.5), transparent 40%),
+    radial-gradient(circle at 90% 40%, rgba(91, 114, 163, 0.35), transparent 45%),
+    radial-gradient(circle at 30% 90%, rgba(165, 181, 216, 0.55), transparent 45%);
+}
+
+/* The tinted sections become see-through so the background shows */
+.bg-body-tertiary {
+  background-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Shared glass look */
+.card,
+#about .col-lg-8,
+#experience .mx-auto {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+#about .col-lg-8,
+#experience .mx-auto {
+  padding: 2rem;
+  border-radius: 1.25rem;
+  box-shadow: 0 0.5rem 2rem rgba(23, 32, 54, 0.08);
+}
+
+/* Glass buttons on the dark hero, contact section and footer */
+.btn-outline-light {
+  --bs-btn-bg: rgba(255, 255, 255, 0.08);
+  --bs-btn-border-color: rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.btn-outline-light:hover {
+  --bs-btn-hover-bg: rgba(255, 255, 255, 0.85);
+}
+
+/* Navbar a bit more glassy too */
+.portfolio-navbar {
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Fallback for browsers without backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card,
+  #about .col-lg-8,
+  #experience .mx-auto {
+    background: rgba(255, 255, 255, 0.92);
+  }
+}

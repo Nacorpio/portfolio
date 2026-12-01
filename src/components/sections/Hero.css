@@ -1,9 +1,48 @@
 .hero {
-  background: linear-gradient(135deg, #111827, #1f2937);
-  padding: 8rem 0 4rem; /* top padding clears the fixed navbar */
+  /* soft glows on a slate gradient */
+  background:
+    radial-gradient(circle at 15% 20%, rgba(125, 147, 192, 0.28), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(91, 114, 163, 0.3), transparent 50%),
+    linear-gradient(135deg, var(--slate-950), var(--slate-700));
+  padding: 8rem 0 5rem; /* top padding clears the fixed navbar */
+}
+
+.hero h1 {
+  background: linear-gradient(90deg, #ffffff, var(--slate-300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero .lead {
+  color: var(--slate-300);
 }
 
 .hero-text {
   max-width: 40rem;
   margin-bottom: 1.5rem;
+  color: var(--slate-100);
+}
+
+/* Fade/slide in on page load */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .container > * {
+    opacity: 0;
+    animation: hero-in 0.7s ease forwards;
+  }
+  .hero .container > :nth-child(2) { animation-delay: 0.1s; }
+  .hero .container > :nth-child(3) { animation-delay: 0.2s; }
+  .hero .container > :nth-child(4) { animation-delay: 0.3s; }
+  .hero .container > :nth-child(5) { animation-delay: 0.4s; }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }

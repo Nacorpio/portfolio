@@ -1,27 +1,168 @@
-/* Vertical line on the left, one dot per entry */
-.timeline-entry {
+/* ===== Timeline layout =====
+   Phones: line on the left, all entries to its right.
+   md and up: line in the middle, entries alternate left / right. */
+.timeline {
   position: relative;
-  padding-left: 1.75rem;
-  padding-bottom: 2rem;
-  border-left: 2px solid var(--bs-border-color);
 }
 
-.timeline-entry::before {
+.timeline::before {
   content: "";
   position: absolute;
-  left: -7px;
-  top: 0.35rem;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background-color: var(--bs-primary);
+  top: 0;
+  bottom: 0;
+  left: 11px;
+  width: 2px;
+  background: var(--bs-border-color);
+}
+
+.timeline-entry {
+  position: relative;
+  padding-left: 2.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .timeline-entry:last-child {
-  border-left-color: transparent;
-  padding-bottom: 0;
+  margin-bottom: 0;
 }
 
-.timeline-entry:last-child::before {
-  left: -6px; /* line is hidden on the last entry, so nudge the dot */
+.timeline-dot {
+  position: absolute;
+  top: 1.1rem;
+  left: 12px; /* centered on the line */
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bs-body-bg, #fff);
+  border: 3px solid var(--bs-primary);
+  transform: translateX(-50%);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.timeline-entry:hover .timeline-dot,
+.timeline-entry:focus-within .timeline-dot {
+  transform: translateX(-50%) scale(1.4);
+}
+
+.timeline-entry.is-open .timeline-dot {
+  background: var(--bs-primary);
+}
+
+@media (min-width: 768px) {
+  .timeline::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .timeline-entry {
+    width: 50%;
+    padding-left: 0;
+  }
+
+  /* odd entries: left of the line */
+  .timeline-entry:nth-child(odd) {
+    padding-right: 2.5rem;
+  }
+  .timeline-entry:nth-child(odd) .timeline-dot {
+    left: auto;
+    right: 0;
+    transform: translateX(50%);
+  }
+  .timeline-entry:nth-child(odd):hover .timeline-dot,
+  .timeline-entry:nth-child(odd):focus-within .timeline-dot {
+    transform: translateX(50%) scale(1.4);
+  }
+
+  /* even entries: right of the line */
+  .timeline-entry:nth-child(even) {
+    margin-left: 50%;
+    padding-left: 2.5rem;
+  }
+  .timeline-entry:nth-child(even) .timeline-dot {
+    left: 0;
+  }
+}
+
+/* ===== Entry card ===== */
+.timeline-card {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--slate-100);
+  border-radius: 1rem;
+  padding: 0.85rem 1.1rem;
+}
+
+.timeline-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.timeline-heading {
+  flex: 1;
+}
+
+.timeline-chevron {
+  transition: transform 0.25s ease;
+}
+
+.timeline-entry.is-open .timeline-chevron {
+  transform: rotate(180deg);
+}
+
+/* Smooth expand/collapse: animate the grid row from 0fr to 1fr */
+.timeline-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden; /* collapsed text is not reachable by screen readers */
+  transition: grid-template-rows 0.3s ease, visibility 0.3s;
+}
+
+.timeline-entry.is-open .timeline-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.timeline-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ===== Scroll reveal ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .timeline-entry {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .timeline-entry.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (min-width: 768px) {
+    .timeline-entry:nth-child(odd):not(.is-visible) {
+      transform: translateX(-32px);
+    }
+    .timeline-entry:nth-child(even):not(.is-visible) {
+      transform: translateX(32px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-dot,
+  .timeline-chevron,
+  .timeline-panel {
+    transition: none;
+  }
+  .timeline-entry:hover .timeline-dot,
+  .timeline-entry:focus-within .timeline-dot {
+    transform: translateX(-50%);
+  }
 }
