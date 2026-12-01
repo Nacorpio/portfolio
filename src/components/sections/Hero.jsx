@@ -2,7 +2,7 @@ import ContactBadge from "../ui/ContactBadge";
 import "./Hero.css";
 
 // TODO: replace with your real LinkedIn URL
-const LINKEDIN_URL = "https://www.linkedin.com/in/your-profile";
+const LINKEDIN_URL = "https://www.linkedin.com/in/gustav-jeppsson-08972897/";
 
 function Hero() {
   return (

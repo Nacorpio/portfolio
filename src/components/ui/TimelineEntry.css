@@ -1,0 +1,27 @@
+/* Vertical line on the left, one dot per entry */
+.timeline-entry {
+  position: relative;
+  padding-left: 1.75rem;
+  padding-bottom: 2rem;
+  border-left: 2px solid var(--bs-border-color);
+}
+
+.timeline-entry::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 0.35rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--bs-primary);
+}
+
+.timeline-entry:last-child {
+  border-left-color: transparent;
+  padding-bottom: 0;
+}
+
+.timeline-entry:last-child::before {
+  left: -6px; /* line is hidden on the last entry, so nudge the dot */
+}
