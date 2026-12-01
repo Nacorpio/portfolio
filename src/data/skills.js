@@ -52,7 +52,9 @@ const skills =
                 "Visual Studio", "VS Code",
                 "Claude Code", "ChatGPT",
                 "Docker", "NuGet",
-                "Postman"
+                "Postman", "XPath",
+                "Regular Expressions", "SumUp",
+                "PowerShell"
             ]
         },
         {
