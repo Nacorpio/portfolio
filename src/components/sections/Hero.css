@@ -3,7 +3,7 @@
   background:
     radial-gradient(circle at 15% 20%, rgba(125, 147, 192, 0.28), transparent 45%),
     radial-gradient(circle at 85% 80%, rgba(91, 114, 163, 0.3), transparent 50%),
-    linear-gradient(135deg, var(--slate-950), var(--slate-700));
+    linear-gradient(135deg, #080d19, var(--slate-800));
   padding: 8rem 0 5rem; /* top padding clears the fixed navbar */
 }
 
