@@ -183,3 +183,41 @@
     transition-delay: 0ms !important;
   }
 }
+
+/* Sheen sweep on every hero button (technique from the "Sheen sweep" effect
+   at kinetics.colorion.co). A skewed light stripe waits off to the left and
+   glides across the button on hover or keyboard focus. The stripe is a
+   ::after, so no markup changes are needed. */
+.hero .btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero .btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: skewX(-18deg);
+  transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.hero .btn:is(:hover, :focus-visible)::after {
+  left: 120%;
+}
+
+/* No sweep for people who asked for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero .btn::after {
+    display: none;
+  }
+}
