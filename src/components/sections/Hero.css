@@ -128,3 +128,30 @@
   88%      { content: "G3S7*V J€PP*S0N"; color: var(--ink-3); }
   94%      { content: "▒#STAV#J0PP1SSQ"; }
 }
+
+/* Press button effect (pure CSS, based on effect #10 "Press" from
+   animatedbuttons.colorion.co, MIT). A solid shadow makes the button look
+   raised; on hover/focus it moves down 3px while the shadow shrinks 4px -> 1px.
+   The shadow uses the button's own text colour, like the original's --bink. */
+.btn-press {
+  --bink: currentColor;
+  box-shadow: 0 4px 0 0 color-mix(in srgb, var(--bink) 40%, transparent);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-press:is(:hover, :focus-visible) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 color-mix(in srgb, var(--bink) 40%, transparent);
+}
+
+.btn-press:focus-visible {
+  outline: 2px solid var(--bink);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-press {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

@@ -22,10 +22,10 @@ function Hero() {
         </p>
 
         <div className="d-flex justify-content-center gap-3 mb-4">
-          <a className="btn btn-primary" href="#projects">
+          <a className="btn btn-primary btn-press" href="#projects">
             View projects
           </a>
-          <a className="btn btn-outline-light" href="#contact">
+          <a className="btn btn-outline-light btn-press" href="#contact">
             Contact me
           </a>
         </div>
