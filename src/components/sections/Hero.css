@@ -5,6 +5,56 @@
     radial-gradient(circle at 85% 80%, rgba(91, 114, 163, 0.3), transparent 50%),
     linear-gradient(135deg, var(--slate-950), var(--slate-700));
   padding: 8rem 0 5rem; /* top padding clears the fixed navbar */
+  position: relative;
+  overflow: hidden;
+  isolation: isolate; /* keeps the blobs (z-index -1) inside the hero */
+}
+
+/* Two soft blurred blobs behind the text; only transform is animated */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 40rem;
+  height: 40rem;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35; /* keep low so the text contrast stays above 4.5:1 */
+  background: var(--slate-400);
+}
+
+.hero::before {
+  top: -12rem;
+  left: -10rem;
+}
+
+.hero::after {
+  bottom: -14rem;
+  right: -10rem;
+  background: var(--slate-500);
+}
+
+/* Slow drift (static glow when reduced motion is requested) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before {
+    animation: drift-a 18s ease-in-out infinite alternate;
+  }
+  .hero::after {
+    animation: drift-b 22s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate(8rem, 5rem) scale(1.15);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate(-7rem, -4rem) scale(1.1);
+  }
 }
 
 .hero h1 {
