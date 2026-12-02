@@ -1,3 +1,5 @@
+import "./ProjectCard.css";
+
 // Receives one project object (see src/data/projects.js)
 function ProjectCard({ project }) {
   // GitHub links get the GitHub logo, other links a generic "open" icon
@@ -6,7 +8,9 @@ function ProjectCard({ project }) {
     : "box-arrow-up-right";
 
   return (
-    <div className="card h-100 shadow-sm">
+    <div
+      className={`card h-100 shadow-sm${project.featured ? " card-beam" : ""}`}
+    >
       <div className="card-body d-flex flex-column">
         <h5 className="card-title mb-3 d-flex align-items-center gap-2">
           {project.title}
