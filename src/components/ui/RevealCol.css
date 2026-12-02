@@ -1,0 +1,29 @@
+/* Stagger entrance. Applied to the column, not the card, so it does not
+   fight the card's own hover transform. Reduced motion: no effect at all. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-col {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  .reveal-col.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Skill badges pop in one after another once their card is visible,
+     60 ms apart; min() caps the wait for long lists at 8 steps. */
+  .reveal-col .skill-badge {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    transition-delay: calc(0.2s + min(var(--b, 0), 8) * 60ms);
+  }
+
+  .reveal-col.is-visible .skill-badge {
+    opacity: 1;
+    transform: none;
+  }
+}

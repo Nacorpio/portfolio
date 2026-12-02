@@ -1,5 +1,6 @@
 import skills from "../../data/skills";
 import SkillGroupCard from "../ui/SkillGroupCard";
+import RevealCol from "../ui/RevealCol";
 
 function Skills() {
   return (
@@ -7,10 +8,10 @@ function Skills() {
       <div className="container">
         <h2 className="text-center mb-4">Skills</h2>
         <div className="row row-cols-1 row-cols-md-2 g-4">
-          {skills.map((skill) => (
-            <div className="col" key={skill.id}>
+          {skills.map((skill, index) => (
+            <RevealCol key={skill.id} index={index}>
               <SkillGroupCard skill={skill} />
-            </div>
+            </RevealCol>
           ))}
         </div>
       </div>

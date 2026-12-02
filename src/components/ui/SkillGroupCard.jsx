@@ -9,8 +9,12 @@ function SkillGroupCard({ skill }) {
         </h5>
 
         <div className="d-flex flex-wrap gap-2">
-          {skill.items.map((item) => (
-            <span className="badge rounded-pill text-bg-secondary" key={item}>
+          {skill.items.map((item, index) => (
+            <span
+              className="badge rounded-pill text-bg-secondary skill-badge"
+              style={{ "--b": index }}
+              key={item}
+            >
               {item}
             </span>
           ))}
