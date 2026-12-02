@@ -14,19 +14,29 @@
 
   --accent: var(--slate-400);
 
-  /* Bootstrap overrides */
+  --page-bg: #080d19;
+  --glass-bg: rgba(23, 32, 54, 0.55);
+  --glass-border: rgba(165, 181, 216, 0.14);
+}
+
+/* Bootstrap overrides. The page uses Bootstrap's dark color mode
+   (data-bs-theme="dark" on <html>), tuned to the slate palette. */
+[data-bs-theme="dark"] {
   --bs-primary: #5b72a3;
   --bs-primary-rgb: 91, 114, 163;
   --bs-secondary-rgb: 91, 106, 140;
   --bs-info-rgb: 165, 181, 216;
-  --bs-dark-rgb: 23, 32, 54;
-  --bs-body-color: #1c2740;
-  --bs-body-color-rgb: 28, 39, 64;
-  --bs-tertiary-bg: #f4f6fb;
-  --bs-tertiary-bg-rgb: 244, 246, 251;
-  --bs-border-color: #d5dcec;
-  --bs-link-color-rgb: 91, 114, 163;
-  --bs-link-hover-color-rgb: 74, 96, 145;
+  --bs-dark-rgb: 15, 22, 38;
+  --bs-body-bg: #080d19;
+  --bs-body-bg-rgb: 8, 13, 25;
+  --bs-body-color: #dbe2f2;
+  --bs-body-color-rgb: 219, 226, 242;
+  --bs-secondary-color: rgba(219, 226, 242, 0.72);
+  --bs-tertiary-bg: #0f1626;
+  --bs-tertiary-bg-rgb: 15, 22, 38;
+  --bs-border-color: #2c3b5e;
+  --bs-link-color-rgb: 165, 181, 216;
+  --bs-link-hover-color-rgb: 205, 214, 235;
 }
 
 h1,
@@ -66,14 +76,14 @@ main section h2::after {
 /* Cards: rounder, soft border, lift on hover */
 .card {
   --bs-card-border-radius: 1rem;
-  --bs-card-border-color: var(--slate-100);
+  --bs-card-border-color: var(--glass-border);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
   transform: translateY(-4px);
   /* .shadow-sm reads this variable, so the hover shadow replaces it */
-  --bs-box-shadow-sm: 0 0.75rem 1.5rem rgba(23, 32, 54, 0.15);
+  --bs-box-shadow-sm: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.5);
 }
 
 .badge {
@@ -109,7 +119,7 @@ button:focus-visible {
    Frosted panels need something colorful behind them to blur,
    so the page gets a soft fixed background of slate-blue glows. */
 html {
-  background: #eef1f9;
+  background: var(--page-bg);
 }
 
 body {
@@ -122,31 +132,31 @@ body::before {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(circle at 10% 15%, rgba(125, 147, 192, 0.5), transparent 40%),
-    radial-gradient(circle at 90% 40%, rgba(91, 114, 163, 0.35), transparent 45%),
-    radial-gradient(circle at 30% 90%, rgba(165, 181, 216, 0.55), transparent 45%);
+    radial-gradient(circle at 10% 15%, rgba(125, 147, 192, 0.22), transparent 40%),
+    radial-gradient(circle at 90% 40%, rgba(91, 114, 163, 0.18), transparent 45%),
+    radial-gradient(circle at 30% 90%, rgba(91, 114, 163, 0.2), transparent 45%);
 }
 
 /* The tinted sections become see-through so the background shows */
 .bg-body-tertiary {
-  background-color: rgba(255, 255, 255, 0.35) !important;
+  background-color: rgba(15, 22, 38, 0.45) !important;
 }
 
 /* Shared glass look */
 .card,
 #about .col-lg-8,
 #experience .mx-auto {
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--glass-bg);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--glass-border);
 }
 
 #about .col-lg-8,
 #experience .mx-auto {
   padding: 2rem;
   border-radius: 1.25rem;
-  box-shadow: 0 0.5rem 2rem rgba(23, 32, 54, 0.08);
+  box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.35);
 }
 
 /* Glass buttons on the dark hero, contact section and footer */
@@ -173,6 +183,11 @@ body::before {
   .card,
   #about .col-lg-8,
   #experience .mx-auto {
-    background: rgba(255, 255, 255, 0.92);
+    background: #131c30;
   }
+}
+
+/* Footer text: Bootstrap's gray is too dim on the dark footer (below 4.5:1) */
+footer.text-secondary {
+  color: var(--slate-300) !important;
 }
