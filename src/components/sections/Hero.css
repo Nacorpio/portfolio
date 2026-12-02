@@ -96,3 +96,35 @@
     transform: none;
   }
 }
+
+/* Text scramble effect on the name (pure CSS, based on the "Cipher" effect
+   from text-effects.colorion.co, MIT). The name lives in the @keyframes
+   `content` values, so it must stay 15 characters long to fit these frames. */
+.hero .fx-decoder {
+  --ink: currentColor;
+  --ink-3: #4ff8ff;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 0.08em;
+}
+
+.hero .fx-decoder::after {
+  content: "GUSTAV JEPPSSON"; /* final text, used when motion is reduced */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .fx-decoder::after {
+    content: "▓K#R1&#Q@%?8*£X";
+    animation: fx-decoder 4s steps(1) infinite;
+  }
+}
+
+@keyframes fx-decoder {
+  0%       { content: "▓K#R1&#Q@%?8*£X"; color: var(--ink-3); }
+  8%       { content: "G%#T1& J▒P8*£ON"; }
+  16%      { content: "GU☰TA* J*PPS$ON"; }
+  24%      { content: "GUS7AV J3PP5SON"; }
+  32%      { content: "GUSTAV J€PPSSON"; }
+  40%, 82% { content: "GUSTAV JEPPSSON"; color: var(--ink); }
+  88%      { content: "G3S7*V J€PP*S0N"; color: var(--ink-3); }
+  94%      { content: "▒#STAV#J0PP1SSQ"; }
+}
