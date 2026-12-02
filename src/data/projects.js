@@ -8,6 +8,7 @@ const projects = [
       "A zombie survival mod for Grand Theft Auto V on PC with 350,000+ downloads and 800 likes on GTA5-Mods. Zombies spawn by location (soldiers at Fort Zancudo), with zombie dogs, fast zombies, randomized weapons, a blackout effect and an in-game menu configured through an INI file. I was lead developer.",
     tech: ["C#", "ScriptHookVDotNet"],
     aiAssisted: false,
+    featured: true, // gets the animated border beam (only one project should)
     linkLabel: "View on GTA5-Mods",
     link: "https://www.gta5-mods.com/scripts/grand-theft-zombies",
   },

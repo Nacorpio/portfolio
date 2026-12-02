@@ -1,0 +1,44 @@
+/* ===== Border beam (featured project only) =====
+   A conic gradient is drawn on a pseudo-element and masked down to a thin
+   ring, so only the border glows. @property lets the angle itself animate. */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.card-beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 2px; /* ring thickness */
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0 70%,
+    var(--slate-400) 85%,
+    #ffffff 92%,
+    transparent 100%
+  );
+  /* keep only the padding area: the ring */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-beam::before {
+    animation: beam-spin 4s linear infinite;
+  }
+}
+
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
