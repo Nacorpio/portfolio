@@ -6,7 +6,15 @@ function Hero() {
   return (
     <section id="home" className="hero text-light text-center">
       <div className="container">
-        <h1 className="display-4 fw-bold">Gustav Jeppsson</h1>
+        <h1 className="display-4 fw-bold">
+          {/* The visible letters are drawn by CSS (::after), so the real name
+              goes in aria-label for screen readers. */}
+          <span
+            className="fx-decoder"
+            role="img"
+            aria-label="Gustav Jeppsson"
+          />
+        </h1>
         <p className="lead mb-1">Full-stack C# .NET developer in training</p>
         <p className="mx-auto hero-text">
           Self-taught programmer with 15 years of passion for IT, creator of the
@@ -14,10 +22,10 @@ function Hero() {
         </p>
 
         <div className="d-flex justify-content-center gap-3 mb-4">
-          <a className="btn btn-primary" href="#projects">
+          <a className="btn btn-primary btn-press" href="#projects">
             View projects
           </a>
-          <a className="btn btn-outline-light" href="#contact">
+          <a className="btn btn-outline-light btn-press" href="#contact">
             Contact me
           </a>
         </div>

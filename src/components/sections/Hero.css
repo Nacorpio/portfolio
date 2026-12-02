@@ -96,3 +96,62 @@
     transform: none;
   }
 }
+
+/* Text scramble effect on the name (pure CSS, based on the "Cipher" effect
+   from text-effects.colorion.co, MIT). The name lives in the @keyframes
+   `content` values, so it must stay 15 characters long to fit these frames. */
+.hero .fx-decoder {
+  --ink: currentColor;
+  --ink-3: #4ff8ff;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 0.08em;
+}
+
+.hero .fx-decoder::after {
+  content: "GUSTAV JEPPSSON"; /* final text, used when motion is reduced */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .fx-decoder::after {
+    content: "▓K#R1&#Q@%?8*£X";
+    animation: fx-decoder 4s steps(1) infinite;
+  }
+}
+
+@keyframes fx-decoder {
+  0%       { content: "▓K#R1&#Q@%?8*£X"; color: var(--ink-3); }
+  8%       { content: "G%#T1& J▒P8*£ON"; }
+  16%      { content: "GU☰TA* J*PPS$ON"; }
+  24%      { content: "GUS7AV J3PP5SON"; }
+  32%      { content: "GUSTAV J€PPSSON"; }
+  40%, 82% { content: "GUSTAV JEPPSSON"; color: var(--ink); }
+  88%      { content: "G3S7*V J€PP*S0N"; color: var(--ink-3); }
+  94%      { content: "▒#STAV#J0PP1SSQ"; }
+}
+
+/* Press button effect (pure CSS, based on effect #10 "Press" from
+   animatedbuttons.colorion.co, MIT). A solid shadow makes the button look
+   raised; on hover/focus it moves down 3px while the shadow shrinks 4px -> 1px.
+   The shadow uses the button's own text colour, like the original's --bink. */
+.btn-press {
+  --bink: currentColor;
+  box-shadow: 0 4px 0 0 color-mix(in srgb, var(--bink) 40%, transparent);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-press:is(:hover, :focus-visible) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 color-mix(in srgb, var(--bink) 40%, transparent);
+}
+
+.btn-press:focus-visible {
+  outline: 2px solid var(--bink);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-press {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
